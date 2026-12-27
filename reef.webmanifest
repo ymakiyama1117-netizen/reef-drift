@@ -1,0 +1,26 @@
+{
+  "name": "Reef Drift · 珊瑚の海と人魚",
+  "short_name": "Reef Drift",
+  "lang": "ja",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#02475c",
+  "background_color": "#03415c",
+  "icons": [
+    {
+      "src": "./reef-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./reef-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
