@@ -1,5 +1,5 @@
 'use strict';
-const prefix='reef-drift:'+self.registration.scope+':',cacheName=prefix+'2b1bd4e7bea21f67';
+const prefix='reef-drift:'+self.registration.scope+':',cacheName=prefix+'785e5a57f841f2b9';
 const scope=new URL('./',self.location.href);
 const files=['index.html','reef.webmanifest','reef-180.png','reef-192.png','reef-512.png'];
 const route=f=>new URL(f,scope).href;
@@ -9,7 +9,7 @@ self.addEventListener('install',e=>e.waitUntil((async()=>{
    const url=route(name),res=await fetch(url,{cache:'no-cache',credentials:'omit',redirect:'error'});
    if(!res.ok)throw new Error(name);
    const blob=await res.clone().arrayBuffer();
-   if(name==='index.html' && Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',blob)),x=>x.toString(16).padStart(2,'0')).join('')!=='fb0bde0b61440400ee52e3fed51381342d7c10798c88cf635e2391c92e425b5e')throw Error('old page');
+   if(name==='index.html' && Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',blob)),x=>x.toString(16).padStart(2,'0')).join('')!=='8d4d598a622b4e23b8f55e43610aa61556644191877f36861e378005422299b2')throw Error('old page');
    if(name==='index.html' && (blob.byteLength<1950000||!new TextDecoder().decode(blob.slice(-300)).includes('ready-ocean')))throw new Error('incomplete game');
    if(name.endsWith('.png')&&new Uint8Array(blob)[0]!==137)throw new Error('icon');
    if(name.endsWith('.webmanifest')&&!JSON.parse(new TextDecoder().decode(blob)).start_url)throw new Error('manifest');
